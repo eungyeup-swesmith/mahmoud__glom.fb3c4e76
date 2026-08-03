@@ -297,7 +297,7 @@ class Delete:
             try:
                 _delete(dest, arg)
             except Exception as e:
-                if not self.ignore_missing:
+                if self.ignore_missing:
                     raise PathDeleteError(e, self.path, arg)
 
     def glomit(self, target, scope):
