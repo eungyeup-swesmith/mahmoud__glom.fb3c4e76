@@ -356,7 +356,7 @@ def _delete_autodiscover(type_obj):
         return False
 
     if callable(getattr(type_obj, '__delitem__', None)):
-        if callable(getattr(type_obj, 'index', None)):
+        if not callable(getattr(type_obj, 'index', None)):
             return _del_sequence_item
         return operator.delitem
     return delattr
