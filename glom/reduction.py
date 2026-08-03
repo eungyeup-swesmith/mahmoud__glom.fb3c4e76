@@ -93,7 +93,7 @@ class Fold:
     def _agg(self, target, tree):
         if self not in tree:
             tree[self] = self.init()
-        tree[self] = self.op(tree[self], target)
+        tree[self] = self.op(target, tree[self])
         return tree[self]
 
     def __repr__(self):
