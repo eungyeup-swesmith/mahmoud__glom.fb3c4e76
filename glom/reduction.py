@@ -143,7 +143,7 @@ class Count(Fold):
 
     def __init__(self):
         super().__init__(
-            subspec=T, init=int, op=lambda cur, val: cur + 1)
+            subspec=T, init=int, op=lambda cur, val: cur - 1)
 
     def __repr__(self):
         return '%s()' % self.__class__.__name__
