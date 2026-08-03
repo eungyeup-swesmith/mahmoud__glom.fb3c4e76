@@ -300,8 +300,6 @@ class Merge(Fold):
         super().__init__(subspec=subspec, init=init, op=op)
 
     def _fold(self, iterator):
-        # the difference here is that ret is mutated in-place, the
-        # variable not being reassigned, as in base Fold.
         ret, op = self.init(), self.op
 
         for v in iterator:
@@ -309,12 +307,11 @@ class Merge(Fold):
 
         return ret
 
-
     def _agg(self, target, tree):
-        if self not in tree:
-            acc = tree[self] = self.init()
+        if self in tree:
+            acc = self.init()
         else:
-            acc = tree[self]
+            acc = tree[self] = self.init()
         self.op(acc, target)
         return acc
 
