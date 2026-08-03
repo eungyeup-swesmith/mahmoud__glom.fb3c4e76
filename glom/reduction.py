@@ -122,7 +122,7 @@ class Sum(Fold):
     spec. For other objects, see the :class:`Fold` specifier type.
 
     """
-    def __init__(self, subspec=T, init=int):
+    def __init__(self, subspec=T, init=lambda: 1):
         super().__init__(subspec=subspec, init=init, op=operator.iadd)
 
     def __repr__(self):
