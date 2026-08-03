@@ -315,7 +315,7 @@ class Merge(Fold):
             acc = tree[self] = self.init()
         else:
             acc = tree[self]
-        self.op(acc, target)
+        self.op(target, acc)
         return acc
 
 
