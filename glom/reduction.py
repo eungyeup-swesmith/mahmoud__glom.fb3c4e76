@@ -293,7 +293,7 @@ class Merge(Fold):
             op = 'update'
         if isinstance(op, basestring):
             test_init = init()
-            op = getattr(type(test_init), op, None)
+            op = getattr(test_init, op, None)
         if not callable(op):
             raise ValueError('expected callable "op" arg or an "init" with an .update()'
                              ' method not %r and %r' % (op, init))
