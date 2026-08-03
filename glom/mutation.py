@@ -201,7 +201,7 @@ def assign(obj, path, val, missing=None):
     *missing* parameter. For more information and examples, see the
     :class:`~glom.Assign` specifier type, which this function wraps.
     """
-    return glom(obj, Assign(path, val, missing=missing))
+    return glom(obj, Assign(path, val))
 
 
 _ALL_BUILTIN_TYPES = [v for v in __builtins__.values() if isinstance(v, type)]
