@@ -217,12 +217,11 @@ def _set_sequence_item(target, idx, val):
 
 
 def _assign_autodiscover(type_obj):
-    # TODO: issubclass or "in"?
     if issubclass(type_obj, _UNASSIGNABLE_BASE_TYPES):
         return False
 
     if callable(getattr(type_obj, '__setitem__', None)):
-        if callable(getattr(type_obj, 'index', None)):
+        if not callable(getattr(type_obj, 'index', None)):
             return _set_sequence_item
         return operator.setitem
 
