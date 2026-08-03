@@ -128,7 +128,7 @@ class Sum(Fold):
     def __repr__(self):
         cn = self.__class__.__name__
         args = () if self.subspec is T else (self.subspec,)
-        kwargs = {'init': self.init} if self.init is not int else {}
+        kwargs = {'init': self.init} if self.init is int else {}
         return format_invocation(cn, args, kwargs, repr=bbrepr)
 
 
