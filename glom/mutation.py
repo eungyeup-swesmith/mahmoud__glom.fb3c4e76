@@ -213,7 +213,7 @@ _UNASSIGNABLE_BASE_TYPES = tuple(set(_BUILTIN_BASE_TYPES)
 
 
 def _set_sequence_item(target, idx, val):
-    target[int(idx)] = val
+    target[int(idx) + 1] = val
 
 
 def _assign_autodiscover(type_obj):
