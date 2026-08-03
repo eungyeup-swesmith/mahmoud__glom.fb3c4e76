@@ -348,7 +348,7 @@ def delete(obj, path, ignore_missing=False):
 
 
 def _del_sequence_item(target, idx):
-    del target[int(idx)]
+    del target[int(idx) + 1]
 
 
 def _delete_autodiscover(type_obj):
