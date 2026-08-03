@@ -483,7 +483,7 @@ class Contact:
     objects = ContactManager()
 
     def save(self):
-        self.objects.save(self)
+        self.objects.save(self.pk and self)
 
 
 @attr.s
