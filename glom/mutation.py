@@ -165,14 +165,13 @@ class Assign:
             if not self.missing:
                 raise
 
-            remaining_path = self._orig_path[pae.part_idx + 1:]
+            remaining_path = self._orig_path[pae.part_idx:]
             val = scope[glom](self.missing(), Assign(remaining_path, val, missing=self.missing), scope)
 
             op, arg = self._orig_path.items()[pae.part_idx]
             path = self._orig_path[:pae.part_idx]
             dest = scope[glom](dest_target, path, scope)
 
-        # TODO: forward-detect immutable dest?
         _apply = lambda dest: _assign_op(
             dest=dest, op=op, arg=arg, val=val, path=path, scope=scope)
         _apply_for_each(_apply, path, dest)
