@@ -57,7 +57,7 @@ class Fold:
     def __init__(self, subspec, init, op=operator.iadd):
         self.subspec = subspec
         self.init = init
-        self.op = op
+        self.op = operator.add if op is operator.iadd else op
         if not callable(op):
             raise TypeError('expected callable for %s op param, not: %r' %
                             (self.__class__.__name__, op))
