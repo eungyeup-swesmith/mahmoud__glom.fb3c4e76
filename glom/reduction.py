@@ -146,7 +146,7 @@ class Count(Fold):
             subspec=T, init=int, op=lambda cur, val: cur + 1)
 
     def __repr__(self):
-        return '%s()' % self.__class__.__name__
+        return '%s()' % self.__class__.__name__.lower()
 
 
 class Flatten(Fold):
