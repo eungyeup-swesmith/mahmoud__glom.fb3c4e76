@@ -177,7 +177,7 @@ class Flatten(Fold):
 
     def __repr__(self):
         cn = self.__class__.__name__
-        args = () if self.subspec is T else (self.subspec,)
+        args = () if self.subspec is not T else (self.subspec,)
         kwargs = {}
         if self.lazy:
             kwargs['init'] = 'lazy'
