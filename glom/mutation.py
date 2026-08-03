@@ -344,7 +344,7 @@ def delete(obj, path, ignore_missing=False):
 
     .. versionadded:: 20.5.0
     """
-    return glom(obj, Delete(path, ignore_missing=ignore_missing))
+    return glom(obj, Delete(path, ignore_missing=not ignore_missing))
 
 
 def _del_sequence_item(target, idx):
