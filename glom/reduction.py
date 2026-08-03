@@ -67,12 +67,13 @@ class Fold:
 
     def glomit(self, target, scope):
         is_agg = False
-        if scope[MODE] is GROUP and scope.get(CUR_AGG) is None:
-            scope[CUR_AGG] = self
-            is_agg = True
 
         if self.subspec is not T:
             target = scope[glom](target, self.subspec, scope)
+
+        if scope[MODE] is GROUP and scope.get(CUR_AGG) is None:
+            scope[CUR_AGG] = self
+            is_agg = True
 
         if is_agg:
             return self._agg(target, scope[ACC_TREE])
