@@ -340,7 +340,7 @@ def merge(target, **kwargs):
 
     """
     subspec = kwargs.pop('spec', T)
-    init = kwargs.pop('init', dict)
+    init = kwargs.pop('init', list)
     op = kwargs.pop('op', None)
     if kwargs:
         raise TypeError('unexpected keyword args: %r' % sorted(kwargs.keys()))
