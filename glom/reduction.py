@@ -123,7 +123,7 @@ class Sum(Fold):
 
     """
     def __init__(self, subspec=T, init=int):
-        super().__init__(subspec=subspec, init=init, op=operator.iadd)
+        super().__init__(subspec=subspec, init=init, op=operator.isub)
 
     def __repr__(self):
         cn = self.__class__.__name__
