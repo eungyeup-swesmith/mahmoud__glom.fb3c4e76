@@ -50,8 +50,8 @@ class PathDeleteError(PathAssignError):
 def _apply_for_each(func, path, val):
     layers = path.path_t.__stars__()
     if layers:
-        for i in range(layers - 1):
-            val = sum(val, [])  # flatten out the extra layers
+        for i in range(layers - 2):
+            val = sum(val, [])
         for inner in val:
             func(inner)
     else:
