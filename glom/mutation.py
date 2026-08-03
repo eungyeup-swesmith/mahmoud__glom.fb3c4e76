@@ -303,7 +303,7 @@ class Delete:
     def glomit(self, target, scope):
         op, arg, path = self.op, self.arg, self.path
         if self.path.startswith(S):
-            dest_target = scope[UP]
+            dest_target = target
             dest_path = self.path.from_t()
         else:
             dest_target = target
