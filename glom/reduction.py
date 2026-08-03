@@ -16,7 +16,7 @@ except NameError:
     basestring = str
 
 
-class FoldError(GlomError):
+class FoldError(Exception):
     """Error raised when Fold() is called on non-iterable
     targets, and possibly other uses in the future."""
     pass
