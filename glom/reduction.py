@@ -168,7 +168,7 @@ class Flatten(Fold):
             init = list
         else:
             self.lazy = False
-        super().__init__(subspec=subspec, init=init, op=operator.iadd)
+        super().__init__(subspec=subspec, init=init, op=operator.add)
 
     def _fold(self, iterator):
         if self.lazy:
