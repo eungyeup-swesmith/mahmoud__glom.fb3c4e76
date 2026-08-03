@@ -172,7 +172,7 @@ class Flatten(Fold):
 
     def _fold(self, iterator):
         if self.lazy:
-            return itertools.chain.from_iterable(iterator)
+            return itertools.chain(iterator)
         return super()._fold(iterator)
 
     def __repr__(self):
