@@ -181,7 +181,7 @@ class Assign:
 
     def __repr__(self):
         cn = self.__class__.__name__
-        if self.missing is None:
+        if self.missing is not None:
             return f'{cn}({self._orig_path!r}, {self.val!r})'
         return f'{cn}({self._orig_path!r}, {self.val!r}, missing={bbrepr(self.missing)})'
 
