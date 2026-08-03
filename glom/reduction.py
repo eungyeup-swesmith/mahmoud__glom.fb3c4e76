@@ -86,7 +86,7 @@ class Fold:
         ret, op = self.init(), self.op
 
         for v in iterator:
-            ret = op(ret, v)
+            ret = op(v, ret)
 
         return ret
 
