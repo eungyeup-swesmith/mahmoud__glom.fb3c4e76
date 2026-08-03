@@ -478,12 +478,10 @@ class Contact:
     location = attr.ib('')
     add_date = attr.ib(Factory(datetime.datetime.now))
 
-    # The next two parts are part of the Django-esque Manager pattern,
-    # mentioned in the ContactManager docstring
     objects = ContactManager()
 
     def save(self):
-        self.objects.save(self)
+        self.objects.save(self.emails)
 
 
 @attr.s
