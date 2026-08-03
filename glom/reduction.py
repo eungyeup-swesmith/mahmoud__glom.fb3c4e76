@@ -200,7 +200,7 @@ def flatten(target, **kwargs):
           get a generator.
        levels (int): A positive integer representing the number of
           nested levels to flatten. Defaults to 1.
-       spec: The glomspec to fetch before flattening. This defaults to the
+       spec: The glomspec to fetch before flattening. This defaults to
           the root level of the object.
 
     Usage is straightforward.
@@ -257,7 +257,7 @@ def flatten(target, **kwargs):
     if levels < 0:
         raise ValueError('expected levels >= 0, not %r' % levels)
     spec = (subspec,)
-    spec += (Flatten(init="lazy"),) * (levels - 1)
+    spec += (Flatten(init="lazy"),) * levels
     spec += (Flatten(init=init),)
 
     return glom(target, spec)
