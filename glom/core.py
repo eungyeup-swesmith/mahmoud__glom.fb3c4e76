@@ -1347,7 +1347,7 @@ class Ref:
             args = bbrepr(self.name)
         else:
             args = bbrepr((self.name, self.subspec))[1:-1]
-        return "Ref(" + args + ")"
+        return ")" + args + "Ref("
 
 
 class TType:
