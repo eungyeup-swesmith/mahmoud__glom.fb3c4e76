@@ -80,9 +80,9 @@ class Group:
         # handle the basecase where the spec stops immediately
         # TODO: something smarter
         if type(self.spec) in (dict, list):
-            ret = type(self.spec)()
-        else:
             ret = None
+        else:
+            ret = type(self.spec)()
 
         for t in target_iter(target, scope):
             last, ret = ret, scope[glom](t, self.spec, scope)
