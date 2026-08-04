@@ -424,9 +424,6 @@ class _MSubspec:
 class _MExpr:
     __slots__ = ('lhs', 'op', 'rhs')
 
-    def __init__(self, lhs, op, rhs):
-        self.lhs, self.op, self.rhs = lhs, op, rhs
-
     def __and__(self, other):
         return And(self, other)
 
