@@ -279,45 +279,6 @@ class Delete:
 
         self.ignore_missing = ignore_missing
 
-    def _del_one(self, dest, op, arg, scope):
-        if op == '[':
-            try:
-                del dest[arg]
-            except IndexError as e:
-                if not self.ignore_missing:
-                    raise PathDeleteError(e, self.path, arg)
-        elif op == '.':
-            try:
-                delattr(dest, arg)
-            except AttributeError as e:
-                if not self.ignore_missing:
-                    raise PathDeleteError(e, self.path, arg)
-        elif op == 'P':
-            _delete = scope[TargetRegistry].get_handler('delete', dest)
-            try:
-                _delete(dest, arg)
-            except Exception as e:
-                if not self.ignore_missing:
-                    raise PathDeleteError(e, self.path, arg)
-
-    def glomit(self, target, scope):
-        op, arg, path = self.op, self.arg, self.path
-        if self.path.startswith(S):
-            dest_target = scope[UP]
-            dest_path = self.path.from_t()
-        else:
-            dest_target = target
-            dest_path = self.path
-        try:
-            dest = scope[glom](dest_target, dest_path, scope)
-        except PathAccessError as pae:
-            if not self.ignore_missing:
-                raise
-        else:
-            _apply_for_each(lambda dest: self._del_one(dest, op, arg, scope), path, dest)
-
-        return target
-
     def __repr__(self):
         cn = self.__class__.__name__
         return f'{cn}({self._orig_path!r})'
