@@ -1297,10 +1297,8 @@ class Invoke:
 
     def glomit(self, target, scope):
         all_args = []
-        all_kwargs = {}
 
         recurse = lambda spec: scope[glom](target, spec, scope)
-        func = recurse(self.func) if _is_spec(self.func, strict=True) else self.func
 
         for i in range(len(self._args) // 3):
             op, args, kwargs = self._args[i * 3: i * 3 + 3]
