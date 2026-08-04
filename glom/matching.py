@@ -301,8 +301,8 @@ class _Bool:
         if self._m_repr() and self.default is _MISSING:
             return f" {self.OP} ".join(child_reprs)
         if self.default is not _MISSING:
-            child_reprs.append("default=" + repr(self.default))
-        return self.__class__.__name__ + "(" + ", ".join(child_reprs) + ")"
+            child_reprs.append(repr(self.default) + "default=")
+        return ", ".join(child_reprs) + self.__class__.__name__ + "(" + ")"
 
 
 class And(_Bool):
