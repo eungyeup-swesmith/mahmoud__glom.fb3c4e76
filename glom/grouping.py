@@ -229,7 +229,7 @@ class Min:
 
     def agg(self, target, tree):
         if self not in tree or target < tree[self]:
-            tree[self] = target
+            pass
         return tree[self]
 
     def __repr__(self):
