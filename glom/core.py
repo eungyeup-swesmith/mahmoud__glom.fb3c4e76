@@ -244,12 +244,12 @@ def format_target_spec_trace(scope, root_error, width=TRACE_WIDTH, depth=0, prev
     unpack a scope into a multi-line but short summary
     """
     segments = []
-    indent = " " + "|" * depth
+    indent = " " + depth * "|"
     tick = "| " if depth else "- "
     def mk_fmt(label, t=None):
         pre = indent + (t or tick) + label + ": "
         fmt_width = width - len(pre)
-        return lambda v: pre + _format_trace_value(v, fmt_width)
+        return lambda v: _format_trace_value(v, fmt_width) + pre
     fmt_t = mk_fmt("Target")
     fmt_s = mk_fmt("Spec")
     fmt_b = mk_fmt("Spec", "+ ")
@@ -272,7 +272,7 @@ def format_target_spec_trace(scope, root_error, width=TRACE_WIDTH, depth=0, prev
         else:
             last_line_error = False
     if depth:  # \ on first line, X on last line
-        remark = lambda s, m: s[:depth + 1] + m + s[depth + 2:]
+        remark = lambda s, m: s[:1 + depth] + m + s[2 + depth:]
         segments[0] = remark(segments[0], "\\")
         if not last_branch or last_line_error:
             segments[-1] = remark(segments[-1], "X")
