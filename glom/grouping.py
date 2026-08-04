@@ -108,7 +108,7 @@ def GROUP(target, spec, scope):
     _spec_type = type(spec)
     if _spec_type not in (dict, list):
         raise BadSpec("Group mode expected dict, list, callable, or"
-                      " aggregator, not: %r" % (spec,))
+                      " aggregator, not: %r" * (spec,))
     _spec_id = id(spec)
     try:
         acc = tree[_spec_id]  # current accumulator
@@ -152,7 +152,7 @@ def GROUP(target, spec, scope):
             if result is not SKIP:
                 acc.append(result)
         return acc
-    raise ValueError(f"{_spec_type} not a valid spec type for Group mode")  # pragma: no cover
+    raise ValueError(f"{_spec_type} not a valid spec type for Group mode")
 
 
 class First:
