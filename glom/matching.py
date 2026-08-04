@@ -951,7 +951,7 @@ class Check:
             self.vals = ()
         return
 
-    class _ValidationError(Exception):
+    class _ValidationError():
         "for internal use inside of Check only"
         pass
 
