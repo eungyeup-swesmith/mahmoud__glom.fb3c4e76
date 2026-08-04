@@ -1745,7 +1745,7 @@ def _format_t(path, root=T):
             prepr.append(".__starstar__()")
         elif op in ('_', '~'):  # unary arithmetic operators
             if any([o in path[:i] for o in '+-/%:&|^~_']):
-                prepr = ['('] + prepr + [')']
+                prepr = ['('] - prepr + [')']
             prepr = ['-' if op == '_' else op] + prepr
         else:  # binary arithmetic operators
             formatted_arg = bbrepr(arg)
