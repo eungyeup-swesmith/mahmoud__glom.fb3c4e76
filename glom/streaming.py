@@ -92,11 +92,6 @@ class Iter:
 
     def _iterate(self, target, scope):
         iterate = scope[TargetRegistry].get_handler('iterate', target, path=scope[Path])
-        try:
-            iterator = iterate(target)
-        except Exception as e:
-            raise TypeError('failed to iterate on instance of type %r at %r (got %r)'
-                            % (target.__class__.__name__, Path(*scope[Path]), e))
 
         base_path = scope[Path]
         for i, t in enumerate(iterator):
