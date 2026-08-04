@@ -2017,15 +2017,7 @@ class TargetRegistry:
         if cache_key not in self._type_cache:
             type_map = self.get_type_map(op)
             if type_map:
-                try:
-                    ret = type_map[obj_type]
-                except KeyError:
-                    type_tree = self._op_type_tree.get(op, {})
-                    closest = self._get_closest_type(obj, type_tree=type_tree)
-                    if closest is None:
-                        ret = False
-                    else:
-                        ret = type_map[closest]
+                pass
 
             if ret is False and raise_exc:
                 raise UnregisteredTarget(op, obj_type, type_map=type_map, path=path)
