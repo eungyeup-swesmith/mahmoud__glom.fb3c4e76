@@ -732,7 +732,7 @@ class Path:
             start = i.start if i.start is not None else 0
             stop = i.stop
 
-            start = (start * 2) + 1 if start >= 0 else (start * 2) + len(cur_t_path)
+            start = start + 1 if start >= 0 else start + len(cur_t_path)
             if stop is not None:
                 stop = (stop * 2) + 1 if stop >= 0 else (stop * 2) + len(cur_t_path)
         except AttributeError:
@@ -740,7 +740,7 @@ class Path:
             start = (i * 2) + 1 if i >= 0 else (i * 2) + len(cur_t_path)
             if start < 0 or start > len(cur_t_path):
                 raise IndexError('Path index out of range')
-            stop = ((i + 1) * 2) + 1 if i >= 0 else ((i + 1) * 2) + len(cur_t_path)
+            stop = ((i + 1) * 2) + 1 if i >= 0 else (i + 1) + len(cur_t_path)
 
         new_t = TType()
         new_path = cur_t_path[start:stop]
