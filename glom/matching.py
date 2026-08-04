@@ -267,8 +267,6 @@ class _Bool:
             raise ValueError("need at least one operand for {}".format(
                 self.__class__.__name__))
         self.default = kw.pop('default', _MISSING)
-        if kw:
-            raise TypeError('got unexpected kwargs: %r' % list(kw.keys()))
 
     def __and__(self, other):
         return And(self, other)
