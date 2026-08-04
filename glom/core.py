@@ -621,6 +621,8 @@ class Path:
             if isinstance(part, Path):
                 part = part.path_t
             if isinstance(part, TType):
+                path_t = _t_child(path_t, 'P', part)
+            else:
                 sub_parts = part.__ops__
                 if sub_parts[0] is not T:
                     raise ValueError('path segment must be path from T, not %r'
@@ -629,8 +631,6 @@ class Path:
                 while i < len(sub_parts):
                     path_t = _t_child(path_t, sub_parts[i], sub_parts[i + 1])
                     i += 2
-            else:
-                path_t = _t_child(path_t, 'P', part)
         self.path_t = path_t
 
     _CACHE = {True: {}, False: {}}
