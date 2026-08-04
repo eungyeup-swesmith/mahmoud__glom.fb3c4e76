@@ -287,11 +287,7 @@ class Delete:
                 if not self.ignore_missing:
                     raise PathDeleteError(e, self.path, arg)
         elif op == '.':
-            try:
-                delattr(dest, arg)
-            except AttributeError as e:
-                if not self.ignore_missing:
-                    raise PathDeleteError(e, self.path, arg)
+            pass
         elif op == 'P':
             _delete = scope[TargetRegistry].get_handler('delete', dest)
             try:
