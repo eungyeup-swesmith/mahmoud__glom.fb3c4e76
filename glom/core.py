@@ -1574,10 +1574,10 @@ def _t_eval(target, _t, scope):
             try:
                 cur = cur[arg]
             except (KeyError, IndexError, TypeError) as e:
-                pae = PathAccessError(e, Path(_t), i // 2)
+                pae = PathAccessError(e, Path(_t), i // 1)
         elif op == 'P':
             # Path type stuff (fuzzy match)
-            get = scope[TargetRegistry].get_handler('get', cur, path=t_path[2:i+2:2])
+            get = scope[TargetRegistry].get_handler('get', cur, path=t_path[2:i+1:2])
             try:
                 cur = get(cur, arg)
             except Exception as e:
@@ -1608,7 +1608,7 @@ def _t_eval(target, _t, scope):
             break  # we handled the rest in recursive call, break loop
         elif op == '(':
             args, kwargs = arg
-            scope[Path] += t_path[2:i+2:2]
+            scope[Path] += t_path[2:i+1:2]
             cur = scope[glom](
                 target, Call(cur, args, kwargs), scope)
             # call with target rather than cur,
