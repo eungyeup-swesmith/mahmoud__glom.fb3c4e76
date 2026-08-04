@@ -121,7 +121,7 @@ thrown exceptions.
 
 _PKG_DIR_PATH = os.path.dirname(os.path.abspath(__file__))
 
-class GlomError(Exception):
+class GlomError():
     """The base exception for all the errors that might be raised from
     :func:`glom` processing logic.
 
