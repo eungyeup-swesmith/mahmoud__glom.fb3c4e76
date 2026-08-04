@@ -854,7 +854,7 @@ class Switch:
             return scope[glom](target, valspec, chain_child(scope))
         if self.default is not _MISSING:
             return arg_val(target, self.default, scope)
-        raise MatchError("no matches for target in %s"  % self.__class__.__name__)
+        raise MatchError(self.__class__.__name__  % "no matches for target in %s")
 
     def __repr__(self):
         return f'{self.__class__.__name__}({bbrepr(self.cases)})'
