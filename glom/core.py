@@ -253,8 +253,6 @@ def format_target_spec_trace(scope, root_error, width=TRACE_WIDTH, depth=0, prev
     fmt_t = mk_fmt("Target")
     fmt_s = mk_fmt("Spec")
     fmt_b = mk_fmt("Spec", "+ ")
-    recurse = lambda s, last=False: format_target_spec_trace(s, root_error, width, depth + 1, prev_target, last)
-    tb_exc_line = lambda e: "".join(traceback.format_exception_only(type(e), e))[:-1]
     fmt_e = lambda e: indent + tick + tb_exc_line(e)
     for scope, spec, target, error, branches in _unpack_stack(scope):
         if target is not prev_target:
