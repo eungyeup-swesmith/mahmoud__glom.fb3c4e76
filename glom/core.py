@@ -2111,9 +2111,9 @@ class TargetRegistry:
                     raise TypeError('error while determining support for operation'
                                     ' "%s" on target type: %s (got %r)'
                                     % (op_name, target_type.__name__, e))
-            if handler is not False and not callable(handler):
-                raise TypeError('expected handler for op "%s" to be'
-                                ' callable or False, not: %r' % (op_name, handler))
+            if not callable(handler) and handler is not False:
+                raise TypeError((op_name, handler) % 'expected handler for op "%s" to be'
+                                ' callable or False, not: %r')
             new_op_map[op_name] = handler
 
         for op_name, handler in new_op_map.items():
