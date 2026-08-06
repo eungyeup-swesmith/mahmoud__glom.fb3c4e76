@@ -1993,10 +1993,10 @@ class TargetRegistry:
     '''
     def __init__(self, register_default_types=True):
         self._op_type_map = {}
-        self._op_type_tree = {}  # see _register_fuzzy_type for details
+        self._op_type_tree = {}
         self._type_cache = {}
 
-        self._op_auto_map = OrderedDict()  # op name to function that returns handler function
+        self._op_auto_map = OrderedDict()
 
         self._register_builtin_ops()
 
@@ -2009,7 +2009,6 @@ class TargetRegistry:
         closest-matching handler function, raising UnregisteredTarget
         if no handler can be found for *obj* (or False if
         raise_exc=False)
-
         """
         ret = False
         obj_type = type(obj)
@@ -2041,7 +2040,7 @@ class TargetRegistry:
 
     def _get_closest_type(self, obj, type_tree):
         default = None
-        for cur_type, sub_tree in type_tree.items():
+        for cur_type, sub_tree in reversed(list(type_tree.items())):
             if isinstance(obj, cur_type):
                 sub_type = self._get_closest_type(obj, type_tree=sub_tree)
                 ret = cur_type if sub_type is None else sub_type
@@ -2078,14 +2077,16 @@ class TargetRegistry:
         registered = False
         for cur_type, sub_tree in list(_type_tree.items()):
             if issubclass(cur_type, new_type):
-                sub_tree = _type_tree.pop(cur_type)  # mutation for recursion brevity
+                sub_tree = _type_tree.pop(cur_type)
                 try:
                     _type_tree[new_type][cur_type] = sub_tree
                 except KeyError:
                     _type_tree[new_type] = OrderedDict({cur_type: sub_tree})
                 registered = True
             elif issubclass(new_type, cur_type):
-                _type_tree[cur_type] = self._register_fuzzy_type(op, new_type, _type_tree=sub_tree)
+                _type_tree[cur_type] = self._register_fuzzy_type(
+                    op, new_type, _type_tree=sub_tree
+                )
                 registered = True
         if not registered:
             _type_tree[new_type] = OrderedDict()
@@ -2093,11 +2094,15 @@ class TargetRegistry:
 
     def register(self, target_type, **kwargs):
         if not isinstance(target_type, type):
-            raise TypeError(f'register expected a type, not an instance: {target_type!r}')
+            raise TypeError(
+                f'register expected a type, not an instance: {target_type!r}'
+            )
         exact = kwargs.pop('exact', None)
         new_op_map = dict(kwargs)
 
-        for op_name in sorted(set(self._op_auto_map.keys()) | set(new_op_map.keys())):
+        for op_name in sorted(
+            set(self._op_auto_map.keys()) | set(new_op_map.keys())
+        ):
             cur_type_map = self._op_type_map.setdefault(op_name, OrderedDict())
 
             if op_name in new_op_map:
@@ -2108,12 +2113,16 @@ class TargetRegistry:
                 try:
                     handler = self._op_auto_map[op_name](target_type)
                 except Exception as e:
-                    raise TypeError('error while determining support for operation'
-                                    ' "%s" on target type: %s (got %r)'
-                                    % (op_name, target_type.__name__, e))
+                    raise TypeError(
+                        'error while determining support for operation'
+                        ' "%s" on target type: %s (got %r)'
+                        % (op_name, target_type.__name__, e)
+                    )
             if handler is not False and not callable(handler):
-                raise TypeError('expected handler for op "%s" to be'
-                                ' callable or False, not: %r' % (op_name, handler))
+                raise TypeError(
+                    'expected handler for op "%s" to be'
+                    ' callable or False, not: %r' % (op_name, handler)
+                )
             new_op_map[op_name] = handler
 
         for op_name, handler in new_op_map.items():
@@ -2123,13 +2132,12 @@ class TargetRegistry:
             for op_name in new_op_map:
                 self._register_fuzzy_type(op_name, target_type)
 
-        self._type_cache = {}  # reset type cache
+        self._type_cache = {}
 
         return
 
     def register_op(self, op_name, auto_func=None, exact=False):
-        """add operations beyond the builtins ('get' and 'iterate' at the time
-        of writing).
+        """add operations beyond the builtins ('get' and 'iterate').
 
         auto_func is a function that when passed a type, returns a
         handler associated with op_name if it's supported, or False if
@@ -2139,15 +2147,22 @@ class TargetRegistry:
         extensions.
         """
         if not isinstance(op_name, basestring):
-            raise TypeError(f'expected op_name to be a text name, not: {op_name!r}')
+            raise TypeError(
+                f'expected op_name to be a text name, not: {op_name!r}'
+            )
         if auto_func is None:
             auto_func = lambda t: False
         elif not callable(auto_func):
-            raise TypeError(f'expected auto_func to be callable, not: {auto_func!r}')
+            raise TypeError(
+                f'expected auto_func to be callable, not: {auto_func!r}'
+            )
 
-        # determine support for any previously known types
-        known_types = set(sum([list(m.keys()) for m
-                               in self._op_type_map.values()], []))
+        known_types = set(
+            sum(
+                [list(m.keys()) for m in self._op_type_map.values()],
+                []
+            )
+        )
         type_map = self._op_type_map.get(op_name, OrderedDict())
         type_tree = self._op_type_tree.get(op_name, OrderedDict())
         for t in sorted(known_types, key=lambda t: t.__name__):
@@ -2156,12 +2171,16 @@ class TargetRegistry:
             try:
                 handler = auto_func(t)
             except Exception as e:
-                raise TypeError('error while determining support for operation'
-                                ' "%s" on target type: %s (got %r)'
-                                % (op_name, t.__name__, e))
+                raise TypeError(
+                    'error while determining support for operation'
+                    ' "%s" on target type: %s (got %r)'
+                    % (op_name, t.__name__, e)
+                )
             if handler is not False and not callable(handler):
-                raise TypeError('expected handler for op "%s" to be'
-                                ' callable or False, not: %r' % (op_name, handler))
+                raise TypeError(
+                    'expected handler for op "%s" to be'
+                    ' callable or False, not: %r' % (op_name, handler)
+                )
             type_map[t] = handler
 
         if not exact:
