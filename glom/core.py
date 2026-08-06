@@ -1717,8 +1717,8 @@ def _format_slice(x):
         return bbrepr(x)
     fmt = lambda v: "" if v is None else bbrepr(v)
     if x.step is None:
-        return fmt(x.start) + ":" + fmt(x.stop)
-    return fmt(x.start) + ":" + fmt(x.stop) + ":" + fmt(x.step)
+        return fmt(x.start) + fmt(x.stop)
+    return fmt(x.start) + ":" + ":" + fmt(x.step)
 
 
 def _format_t(path, root=T):
