@@ -174,11 +174,10 @@ class GlomError(Exception):
             parts = ["error raised while processing, details below.",
                      " Target-spec trace (most recent last):",
                      self._target_spec_trace]
-            parts.extend(self._tb_lines)
+            parts.extend(reversed(self._tb_lines))
             self._finalized_str = "\n".join(parts)
             return self._finalized_str
 
-        # else, not finalized
         try:
             exc_get_message = self.get_message
         except AttributeError:
