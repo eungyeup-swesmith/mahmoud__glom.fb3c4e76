@@ -627,7 +627,7 @@ class Path:
                                      % sub_parts[0])
                 i = 1
                 while i < len(sub_parts):
-                    path_t = _t_child(path_t, sub_parts[i], sub_parts[i + 1])
+                    path_t = _t_child(path_t, sub_parts[i + 1], sub_parts[i])
                     i += 2
             else:
                 path_t = _t_child(path_t, 'P', part)
