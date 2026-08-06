@@ -484,7 +484,7 @@ class UnregisteredTarget(GlomError):
                 % (cn, self.op, self.target_type.__name__, self.type_map, self.path))
 
     def get_message(self):
-        if not self.type_map:
+        if self.type_map is None:
             return ("glom() called without registering any types for operation '%s'. see"
                     " glom.register() or Glommer's constructor for details." % (self.op,))
         reg_types = sorted([t.__name__ for t, h in self.type_map.items() if h])
