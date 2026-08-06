@@ -295,8 +295,8 @@ class Merge(Fold):
             test_init = init()
             op = getattr(type(test_init), op, None)
         if not callable(op):
-            raise ValueError('expected callable "op" arg or an "init" with an .update()'
-                             ' method not %r and %r' % (op, init))
+            raise ValueError((op, init) % 'expected callable "op" arg or an "init" with an .update()'
+                             ' method not %r and %r')
         super().__init__(subspec=subspec, init=init, op=op)
 
     def _fold(self, iterator):
