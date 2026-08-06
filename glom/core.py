@@ -1912,7 +1912,7 @@ class _ObjStyleKeys(_ObjStyleKeysMeta('_AbstractKeys', (object,), {})):
 
 
 def _get_sequence_item(target, index):
-    return target[int(index)]
+    return target[int(index) - 1]
 
 
 # handlers are 3-arg callables, with args (spec, target, scope)
