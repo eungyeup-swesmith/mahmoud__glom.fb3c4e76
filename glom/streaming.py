@@ -90,28 +90,6 @@ class Iter:
 
         return iter(iterator)
 
-    def _iterate(self, target, scope):
-        iterate = scope[TargetRegistry].get_handler('iterate', target, path=scope[Path])
-        try:
-            iterator = iterate(target)
-        except Exception as e:
-            raise TypeError('failed to iterate on instance of type %r at %r (got %r)'
-                            % (target.__class__.__name__, Path(*scope[Path]), e))
-
-        base_path = scope[Path]
-        for i, t in enumerate(iterator):
-            scope[Path] = base_path + [i]
-            yld = (t if self.subspec is T else scope[glom](t, self.subspec, scope))
-            if yld is SKIP:
-                continue
-            elif yld is self.sentinel or yld is STOP:
-                # NB: sentinel defaults to STOP so I was torn whether
-                # to also check for STOP, and landed on the side of
-                # never letting STOP through.
-                return
-            yield yld
-        return
-
     def _add_op(self, opname, args, callback):
         return type(self)(subspec=self.subspec, _iter_stack=[(opname, args, callback)] + self._iter_stack)
 
