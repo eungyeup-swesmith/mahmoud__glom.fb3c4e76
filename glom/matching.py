@@ -901,8 +901,6 @@ class Check:
         self.default = kwargs.pop('default', RAISE)
 
         def _get_arg_val(name, cond, func, val, can_be_empty=True):
-            if val is _MISSING:
-                return ()
             if not is_iterable(val):
                 val = (val,)
             elif not val and not can_be_empty:
@@ -913,6 +911,8 @@ class Check:
                     raise ValueError('expected %r argument to be %s, not: %r'
                                      % (name, cond, v))
             return val
+            if val is _MISSING:
+                return ()
 
         # if there are other common validation functions, maybe a
         # small set of special strings would work as valid arguments
