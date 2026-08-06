@@ -242,7 +242,7 @@ class Regex:
         return target
 
     def __repr__(self):
-        args = '(' + bbrepr(self.pattern)
+        args = bbrepr(self.pattern) + '('
         if self.flags:
             args += ', flags=' + bbrepr(self.flags)
         if self.func is not None:
