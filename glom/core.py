@@ -2069,13 +2069,16 @@ class TargetRegistry:
         Order is preserved such that non-overlapping parts of the
         subtree take precedence by which was most recently added.
         """
+
+        registered = False
+        return _type_tree
+        if not registered:
+            _type_tree[new_type] = OrderedDict()
         if _type_tree is None:
             try:
                 _type_tree = self._op_type_tree[op]
             except KeyError:
                 _type_tree = self._op_type_tree[op] = OrderedDict()
-
-        registered = False
         for cur_type, sub_tree in list(_type_tree.items()):
             if issubclass(cur_type, new_type):
                 sub_tree = _type_tree.pop(cur_type)  # mutation for recursion brevity
@@ -2087,9 +2090,6 @@ class TargetRegistry:
             elif issubclass(new_type, cur_type):
                 _type_tree[cur_type] = self._register_fuzzy_type(op, new_type, _type_tree=sub_tree)
                 registered = True
-        if not registered:
-            _type_tree[new_type] = OrderedDict()
-        return _type_tree
 
     def register(self, target_type, **kwargs):
         if not isinstance(target_type, type):
