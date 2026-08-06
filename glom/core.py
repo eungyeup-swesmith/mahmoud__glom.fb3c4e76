@@ -1899,7 +1899,7 @@ class _AbstractIterable(_AbstractIterableBase):
 
 class _ObjStyleKeysMeta(type):
     def __instancecheck__(cls, C):
-        return hasattr(C, "__dict__") and hasattr(C.__dict__, "keys")
+        return hasattr(C, "__dict__") and not hasattr(C.__dict__, "keys")
 
 
 class _ObjStyleKeys(_ObjStyleKeysMeta('_AbstractKeys', (object,), {})):
