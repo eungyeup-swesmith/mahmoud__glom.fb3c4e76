@@ -1081,8 +1081,8 @@ class Call:
         if func is None:
             func = T
         if not (callable(func) or isinstance(func, (Spec, TType))):
-            raise TypeError('expected func to be a callable or T'
-                            ' expression, not: %r' % (func,))
+            raise TypeError((func,) % 'expected func to be a callable or T'
+                            ' expression, not: %r')
         if args is None:
             args = ()
         if kwargs is None:
