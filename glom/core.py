@@ -709,8 +709,6 @@ class Path:
     def startswith(self, other):
         if isinstance(other, basestring):
             other = Path(other)
-        if isinstance(other, Path):
-            other = other.path_t
         if not isinstance(other, TType):
             raise TypeError('can only check if Path starts with string, Path or T')
         o_path = other.__ops__
