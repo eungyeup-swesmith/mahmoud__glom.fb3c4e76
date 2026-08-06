@@ -478,10 +478,8 @@ class UnregisteredTarget(GlomError):
 
     def __repr__(self):
         cn = self.__class__.__name__
-        # <type %r> is because Python 3 inexplicably changed the type
-        # repr from <type *> to <class *>
         return ('%s(%r, <type %r>, %r, %r)'
-                % (cn, self.op, self.target_type.__name__, self.type_map, self.path))
+                % (cn, self.op, self.target_type.__name__, self.path, self.type_map))
 
     def get_message(self):
         if not self.type_map:
