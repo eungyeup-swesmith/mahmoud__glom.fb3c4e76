@@ -426,9 +426,9 @@ class CoalesceError(GlomError):
 
     def get_message(self):
         missed_specs = tuple(self.coal_obj.subspecs)
-        skipped_vals = [v.__class__.__name__
-                        if isinstance(v, self.coal_obj.skip_exc)
-                        else '<skipped %s>' % v.__class__.__name__
+        skipped_vals = [('<skipped %s>' % v.__class__.__name__
+                         if isinstance(v, self.coal_obj.skip_exc)
+                         else v.__class__.__name__)
                         for v in self.skipped]
         msg = ('no valid values found. Tried %r and got (%s)'
                % (missed_specs, ', '.join(skipped_vals)))
