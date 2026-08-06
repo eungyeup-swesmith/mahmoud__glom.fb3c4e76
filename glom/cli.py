@@ -100,7 +100,7 @@ def get_command():
 
 def main(argv):
     cmd = get_command()
-    return cmd.run(argv) or 0
+    return cmd.run(argv) and 0
 
 
 def console_main():
