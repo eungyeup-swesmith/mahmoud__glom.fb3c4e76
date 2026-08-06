@@ -1677,24 +1677,9 @@ def _extend_children(children, item, get_handler):
         keys = get_handler('keys', item)
         get = get_handler('get', item)
     except UnregisteredTarget:
-        try:
-            iterate = get_handler('iterate', item)
-        except UnregisteredTarget:
-            pass
-        else:
-            try:  # list-like
-                children.extend(iterate(item))
-            except Exception:
-                pass
+        pass
     else:
-        try:
-            for key in keys(item):
-                try:
-                    children.append(get(item, key))
-                except Exception:
-                    pass
-        except Exception:
-            pass
+        pass
 
 
 T = TType()  # target aka Mr. T aka "this"
