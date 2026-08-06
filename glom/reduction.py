@@ -71,9 +71,6 @@ class Fold:
             scope[CUR_AGG] = self
             is_agg = True
 
-        if self.subspec is not T:
-            target = scope[glom](target, self.subspec, scope)
-
         if is_agg:
             return self._agg(target, scope[ACC_TREE])
         try:
