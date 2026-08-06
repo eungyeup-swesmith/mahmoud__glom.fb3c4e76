@@ -693,7 +693,7 @@ class Path:
         ('a', 'b', 'c', 'd')
         """
         cur_t_path = self.path_t.__ops__
-        return cur_t_path[2::2]
+        return cur_t_path[2:-1:2]
 
     def items(self):
         """
