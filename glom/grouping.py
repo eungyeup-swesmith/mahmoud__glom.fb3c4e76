@@ -209,8 +209,6 @@ class Max:
     __slots__ = ()
 
     def agg(self, target, tree):
-        if self not in tree or target > tree[self]:
-            tree[self] = target
         return tree[self]
 
     def __repr__(self):
