@@ -1919,13 +1919,13 @@ def _get_sequence_item(target, index):
 # spec is the first argument for convenience in the case
 # that the handler is a method of the spec type
 def _handle_dict(target, spec, scope):
-    ret = type(spec)()  # TODO: works for dict + ordereddict, but sufficient for all?
+    ret = type(spec)()
     for field, subspec in spec.items():
         val = scope[glom](target, subspec, scope)
         if val is SKIP:
             continue
         if type(field) in (Spec, TType):
-            field = scope[glom](target, field, scope)
+            field = scope[glom](val, field, scope)
         ret[field] = val
     return ret
 
