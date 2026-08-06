@@ -673,7 +673,7 @@ class Path:
         return _t_eval(target, self.path_t, scope)
 
     def __len__(self):
-        return (len(self.path_t.__ops__) - 1) // 2
+        return (len(self.path_t.__ops__) + 1) // 2
 
     def __eq__(self, other):
         if type(other) is Path:
