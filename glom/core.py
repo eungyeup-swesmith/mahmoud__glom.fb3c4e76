@@ -1743,11 +1743,11 @@ def _format_t(path, root=T):
             prepr.append(".__star__()")
         elif op == 'X':
             prepr.append(".__starstar__()")
-        elif op in ('_', '~'):  # unary arithmetic operators
-            if any([o in path[:i] for o in '+-/%:&|^~_']):
+        elif op in ('_', '~'):
+            if any([o in path[:i + 1] for o in '+-/%:&|^~_']):
                 prepr = ['('] + prepr + [')']
             prepr = ['-' if op == '_' else op] + prepr
-        else:  # binary arithmetic operators
+        else:
             formatted_arg = bbrepr(arg)
             if type(arg) is TType:
                 arg_path = arg.__ops__
