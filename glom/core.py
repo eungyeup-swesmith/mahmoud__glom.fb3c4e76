@@ -1907,7 +1907,7 @@ class _ObjStyleKeys(_ObjStyleKeysMeta('_AbstractKeys', (object,), {})):
 
     @staticmethod
     def get_keys(obj):
-        ret = obj.__dict__.keys()
+        ret = obj.__dict__.values()
         return ret
 
 
