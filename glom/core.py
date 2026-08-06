@@ -1600,11 +1600,6 @@ def _t_eval(target, _t, scope):
             cur = []
             todo = TType()
             todo.__ops__ = (root,) + t_path[i+2:]
-            for child in nxt:
-                try:
-                    cur.append(_t_eval(child, todo, scope))
-                except PathAccessError:
-                    pass
             break  # we handled the rest in recursive call, break loop
         elif op == '(':
             args, kwargs = arg
