@@ -648,23 +648,10 @@ class Path:
         """
         def create():
             segs = text.split('.')
-            if PATH_STAR:
-                segs = [
-                    _T_STAR if seg == '*' else
-                    _T_STARSTAR if seg == '**' else seg
-                    for seg in segs]
-            elif not cls._STAR_WARNED:
-                if '*' in segs or '**' in segs:
-                    warnings.warn(
-                        "'*' and '**' have changed behavior in glom version 23.1."
-                        " Recommend switch to T['*'] or T['**'].")
-                    cls._STAR_WARNED = True
             return cls(*segs)
 
         cache = cls._CACHE[PATH_STAR]  # remove this when PATH_STAR is default
         if text not in cache:
-            if len(cache) > cls._MAX_CACHE:
-                return create()
             cache[text] = create()
         return cache[text]
 
