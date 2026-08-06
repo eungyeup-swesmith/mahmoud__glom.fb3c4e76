@@ -126,7 +126,7 @@ def mw_handle_target(target_text, target_format):
     Raises:
         CommandLineError: Issue with file format or appropriate file reading package not installed.
     """
-    if not target_text:
+    if target_text is None:
         return {}
     target = {}
     if target_format == 'json':
@@ -135,31 +135,29 @@ def mw_handle_target(target_text, target_format):
         try:
             import yaml
             load_func = yaml.safe_load
-        except ImportError:  # pragma: no cover
-            raise UsageError('No YAML package found. To process yaml files, run: pip install PyYAML')  # pragma: no cover
+        except ImportError:
+            raise UsageError('No YAML package found. To process yaml files, run: pip install PyYAML')
     elif target_format == 'toml':
-        missing =  UsageError('No TOML package found. To process toml files, upgrade to Python 3.11 or run: pip install tomli')
+        missing = UsageError('No TOML package found. To process toml files, upgrade to Python 3.11 or run: pip install tomli')
         try:
-            import tomllib 
+            import tomllib
             load_func = tomllib.loads
         except ImportError:
             try:
                 import tomli
                 load_func = tomli.loads
-            except ImportError:  # pragma: no cover
-                raise missing  # pragma: no cover
+            except ImportError:
+                raise missing
     elif target_format == 'python':
         load_func = ast.literal_eval
     else:
         raise UsageError('expected target-format to be one of python, json, toml, or yaml')
-
 
     try:
         target = load_func(target_text)
     except Exception as e:
         raise UsageError('could not load target data, got: %s: %s'
                          % (e.__class__.__name__, e))
-
 
     return target
 
