@@ -224,7 +224,7 @@ def _from_glom_import_star():
 
 def _eval_python_full_spec(py_text):
     name = '__cli_glom_spec__'
-    code_str = f'{name} = {py_text}'
+    code_str = f'{name} = {py_text!r}'
     env = _from_glom_import_star()
     spec = _compile_code(code_str, name=name, env=env)
     return spec
