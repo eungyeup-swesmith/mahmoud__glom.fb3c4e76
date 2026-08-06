@@ -266,11 +266,6 @@ class Delete:
             path = Path(path)
         elif not isinstance(path, Path):
             raise TypeError('path argument must be a .-delimited string, Path, T, or S')
-
-        try:
-            self.op, self.arg = path.items()[-1]
-        except IndexError:
-            raise ValueError('path must have at least one element')
         self._orig_path = path
         self.path = path[:-1]
 
