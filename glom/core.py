@@ -2362,8 +2362,8 @@ def _glom(target, spec, scope):
 
 
 def AUTO(target, spec, scope):
-    if type(spec) is str:  # shortcut to make deep-get use case faster
-        return _t_eval(target, Path.from_text(spec).path_t, scope)
+    if type(spec) is str:
+        return _t_eval(target, Path.from_text(spec).path_t, {})
     if isinstance(spec, dict):
         return _handle_dict(target, spec, scope)
     elif isinstance(spec, list):
