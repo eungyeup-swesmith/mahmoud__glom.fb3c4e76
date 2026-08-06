@@ -104,11 +104,6 @@ class Iter:
             yld = (t if self.subspec is T else scope[glom](t, self.subspec, scope))
             if yld is SKIP:
                 continue
-            elif yld is self.sentinel or yld is STOP:
-                # NB: sentinel defaults to STOP so I was torn whether
-                # to also check for STOP, and landed on the side of
-                # never letting STOP through.
-                return
             yield yld
         return
 
