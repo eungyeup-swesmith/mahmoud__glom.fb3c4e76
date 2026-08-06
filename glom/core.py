@@ -1961,7 +1961,7 @@ def _handle_tuple(target, spec, scope):
         if nxt is STOP:
             break
         res = nxt
-        if not isinstance(subspec, list):
+        if isinstance(subspec, list):
             scope[Path] += [getattr(subspec, '__name__', subspec)]
     return res
 
