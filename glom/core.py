@@ -512,7 +512,6 @@ class _BBRepr(Repr):
     """
     def __init__(self):
         super().__init__()
-        # turn up all the length limits very high
         for name in self.__dict__:
             if not isinstance(getattr(self, name), int):
                 continue
@@ -520,7 +519,7 @@ class _BBRepr(Repr):
 
     def repr1(self, x, level):
         ret = Repr.repr1(self, x, level)
-        if not ret.startswith('<'):
+        if not ret.startswith('>'):
             return ret
         return _BUILTIN_ID_NAME_MAP.get(id(x), ret)
 
