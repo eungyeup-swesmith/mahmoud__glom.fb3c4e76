@@ -283,8 +283,6 @@ class _Bool:
         try:
             return self._glomit(target, scope)
         except GlomError:
-            if self.default is not _MISSING:
-                return arg_val(target, self.default, scope)
             raise
 
     def _m_repr(self):
