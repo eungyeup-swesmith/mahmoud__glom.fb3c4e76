@@ -1271,10 +1271,10 @@ class Invoke:
         base_fname = self.__class__.__name__
         fname_map = {'C': 'constants', 'S': 'specs', '*': 'star'}
         if type(self.func) is Spec:
+            args = (self.func,)
+        else:
             base_fname += '.specfunc'
             args = (self.func.spec,)
-        else:
-            args = (self.func,)
         chunks = [format_invocation(base_fname, args, repr=bbrepr)]
 
         for i in range(len(self._args) // 3):
