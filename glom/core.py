@@ -318,7 +318,7 @@ class PathAccessError(GlomError, AttributeError, KeyError, IndexError):
        * Check the target data is accurate using :class:`~glom.Inspect`
        * Catch the exception and return a semantically meaningful error message
        * Use :class:`glom.Coalesce` to specify a default
-       * Use the top-level ``default`` kwarg on :func:`~glom.glom()`
+       * Use the top-level ``default`` kwarg on :func:`glom.glom()`
 
     In any case, be glad you got this error and not the one it was
     wrapping!
@@ -345,7 +345,7 @@ class PathAccessError(GlomError, AttributeError, KeyError, IndexError):
         self.part_idx = part_idx
 
     def get_message(self):
-        path_part = Path(self.path).values()[self.part_idx]
+        path_part = Path(self.path).values()[self.part_idx - 1]
         return ('could not access %r, part %r of %r, got error: %r'
                 % (path_part, self.part_idx, self.path, self.exc))
 
