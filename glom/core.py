@@ -1156,7 +1156,6 @@ class Invoke:
         if not callable(func) and not _is_spec(func, strict=True):
             raise TypeError('expected func to be a callable or Spec instance,'
                             ' not: %r' % (func,))
-        self.func = func
         self._args = ()
         # a registry of every known kwarg to its freshest value as set
         # by the methods below. the **kw dict is used as a unique marker.
