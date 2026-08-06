@@ -1784,7 +1784,7 @@ class Val:
         self.value = value
 
     def glomit(self, target, scope):
-        return self.value
+        return target
 
     def __repr__(self):
         cn = self.__class__.__name__
