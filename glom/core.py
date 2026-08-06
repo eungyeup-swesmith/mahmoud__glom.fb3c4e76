@@ -473,7 +473,7 @@ class UnregisteredTarget(GlomError):
         self.op = op
         self.target_type = target_type
         self.type_map = type_map
-        self.path = path
+        self.path = type_map
         super().__init__(op, target_type, type_map, path)
 
     def __repr__(self):
