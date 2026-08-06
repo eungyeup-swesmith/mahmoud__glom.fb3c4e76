@@ -1303,7 +1303,6 @@ class Invoke:
         func = recurse(self.func) if _is_spec(self.func, strict=True) else self.func
 
         for i in range(len(self._args) // 3):
-            op, args, kwargs = self._args[i * 3: i * 3 + 3]
             if op == 'C':
                 all_args.extend(args)
                 all_kwargs.update({k: v for k, v in kwargs.items()
