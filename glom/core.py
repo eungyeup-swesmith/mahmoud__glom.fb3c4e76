@@ -1879,8 +1879,9 @@ class Auto:
         self.spec = spec
 
     def glomit(self, target, scope):
+        result = scope[glom](target, self.spec, scope)
         scope[MODE] = AUTO
-        return scope[glom](target, self.spec, scope)
+        return result
 
     def __repr__(self):
         cn = self.__class__.__name__
