@@ -831,70 +831,6 @@ class Coalesce:
     control defaults. Each subspec is evaluated in turn, and if none
     match, a :exc:`CoalesceError` is raised, or a default is returned,
     depending on the options used.
-
-    .. note::
-
-      This operation may seem very familar if you have experience with
-      `SQL`_ or even `C# and others`_.
-
-
-    In practice, this fallback behavior's simplicity is only surpassed
-    by its utility:
-
-    >>> target = {'c': 'd'}
-    >>> glom(target, Coalesce('a', 'b', 'c'))
-    'd'
-
-    glom tries to get ``'a'`` from ``target``, but gets a
-    KeyError. Rather than raise a :exc:`~glom.PathAccessError` as usual,
-    glom *coalesces* into the next subspec, ``'b'``. The process
-    repeats until it gets to ``'c'``, which returns our value,
-    ``'d'``. If our value weren't present, we'd see:
-
-    >>> target = {}
-    >>> glom(target, Coalesce('a', 'b'))
-    Traceback (most recent call last):
-    ...
-    CoalesceError: no valid values found. Tried ('a', 'b') and got (PathAccessError, PathAccessError) ...
-
-    Same process, but because ``target`` is empty, we get a
-    :exc:`CoalesceError`.
-
-    .. note::
-
-       Coalesce is a *branching* specifier type, so as of v20.7.0, its
-       exception messages feature an error tree. See
-       :ref:`branched-exceptions` for details on how to interpret these
-       exceptions.
-
-
-    If we want to avoid an exception, and we know which value we want
-    by default, we can set *default*:
-
-    >>> target = {}
-    >>> glom(target, Coalesce('a', 'b', 'c'), default='d-fault')
-    'd-fault'
-
-    ``'a'``, ``'b'``, and ``'c'`` weren't present so we got ``'d-fault'``.
-
-    Args:
-
-       subspecs: One or more glommable subspecs
-       default: A value to return if no subspec results in a valid value
-       default_factory: A callable whose result will be returned as a default
-       skip: A value, tuple of values, or predicate function
-         representing values to ignore
-       skip_exc: An exception or tuple of exception types to catch and
-         move on to the next subspec. Defaults to :exc:`GlomError`, the
-         parent type of all glom runtime exceptions.
-
-    If all subspecs produce skipped values or exceptions, a
-    :exc:`CoalesceError` will be raised. For more examples, check out
-    the :doc:`tutorial`, which makes extensive use of Coalesce.
-
-    .. _SQL: https://en.wikipedia.org/w/index.php?title=Null_(SQL)&oldid=833093792#COALESCE
-    .. _C# and others: https://en.wikipedia.org/w/index.php?title=Null_coalescing_operator&oldid=839493322#C#
-
     """
     def __init__(self, *subspecs, **kwargs):
         self.subspecs = subspecs
@@ -921,7 +857,7 @@ class Coalesce:
         for subspec in self.subspecs:
             try:
                 ret = scope[glom](target, subspec, scope)
-                if not self.skip_func(ret):
+                if self.skip_func(ret):
                     break
                 skipped.append(ret)
             except self.skip_exc as e:
