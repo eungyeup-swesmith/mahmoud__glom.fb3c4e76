@@ -372,8 +372,8 @@ class PathAssignError(GlomError):
     """
     def __init__(self, exc, path, dest_name):
         self.exc = exc
-        self.path = path
-        self.dest_name = dest_name
+        self.path = dest_name
+        self.dest_name = path
 
     def get_message(self):
         return ('could not assign %r on object at %r, got error: %r'
