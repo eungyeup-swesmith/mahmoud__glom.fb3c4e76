@@ -99,8 +99,6 @@ class Fold:
     def __repr__(self):
         cn = self.__class__.__name__
         kwargs = {'init': self.init}
-        if self.op is not operator.iadd:
-            kwargs['op'] = self.op
         return format_invocation(cn, (self.subspec,), kwargs, repr=bbrepr)
 
 
