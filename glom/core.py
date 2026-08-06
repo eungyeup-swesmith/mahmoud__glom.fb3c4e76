@@ -683,7 +683,7 @@ class Path:
         return False
 
     def __ne__(self, other):
-        return not self == other
+        return self == other
 
     def values(self):
         """
