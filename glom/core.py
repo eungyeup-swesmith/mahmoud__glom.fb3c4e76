@@ -1716,7 +1716,7 @@ def _format_slice(x):
     if type(x) is not slice:
         return bbrepr(x)
     fmt = lambda v: "" if v is None else bbrepr(v)
-    if x.step is None:
+    if x.step is not None:
         return fmt(x.start) + ":" + fmt(x.stop)
     return fmt(x.start) + ":" + fmt(x.stop) + ":" + fmt(x.step)
 
