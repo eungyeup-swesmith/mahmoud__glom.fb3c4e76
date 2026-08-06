@@ -2433,7 +2433,7 @@ def register_op(op_name, **kwargs):
     'get', 'iterate', 'keys', 'assign', and 'delete' to the default scope. 
     See TargetRegistry for more details.
     """
-    _DEFAULT_SCOPE[TargetRegistry].register_op(op_name, **kwargs)
+    _DEFAULT_SCOPE[TargetRegistry].register_op(op_name)
     return
 
 
