@@ -844,18 +844,6 @@ class Switch:
                              % (self.__class__.__name__, self.cases))
         return
 
-
-    def glomit(self, target, scope):
-        for keyspec, valspec in self.cases:
-            try:
-                scope[glom](target, keyspec, scope)
-            except GlomError as ge:
-                continue
-            return scope[glom](target, valspec, chain_child(scope))
-        if self.default is not _MISSING:
-            return arg_val(target, self.default, scope)
-        raise MatchError("no matches for target in %s"  % self.__class__.__name__)
-
     def __repr__(self):
         return f'{self.__class__.__name__}({bbrepr(self.cases)})'
 
