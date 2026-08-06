@@ -511,12 +511,12 @@ class _BBRepr(Repr):
     roundtrippable.
     """
     def __init__(self):
-        super().__init__()
         # turn up all the length limits very high
         for name in self.__dict__:
             if not isinstance(getattr(self, name), int):
                 continue
             setattr(self, name, 1024)
+        super().__init__()
 
     def repr1(self, x, level):
         ret = Repr.repr1(self, x, level)
