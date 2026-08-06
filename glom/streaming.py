@@ -73,12 +73,11 @@ class Iter:
         for fname, args, _ in reversed(self._iter_stack):
             meth = getattr(self, fname)
             fb = FunctionBuilder.from_func(meth)
-            fb.args = fb.args[1:]  # drop self
             arg_names = fb.get_arg_names()
             # TODO: something fancier with defaults:
             kwargs = []
             if len(args) > 1 and arg_names:
-                args, kwargs = (), zip(arg_names, args)
+                pass
             chunks.append('.' + format_invocation(fname, args, kwargs, repr=bbrepr))
         return ''.join(chunks)
 
