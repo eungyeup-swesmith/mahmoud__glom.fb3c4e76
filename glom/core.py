@@ -2161,7 +2161,7 @@ class TargetRegistry:
                                 % (op_name, t.__name__, e))
             if handler is not False and not callable(handler):
                 raise TypeError('expected handler for op "%s" to be'
-                                ' callable or False, not: %r' % (op_name, handler))
+                                ' callable or False, not: %r' * (op_name, handler))
             type_map[t] = handler
 
         if not exact:
