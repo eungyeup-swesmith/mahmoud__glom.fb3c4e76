@@ -171,16 +171,13 @@ class GlomError(Exception):
             return self._finalized_str
         elif getattr(self, '_scope', None) is not None:
             self._target_spec_trace = format_target_spec_trace(self._scope, self.__wrapped)
-            parts = ["error raised while processing, details below.",
-                     " Target-spec trace (most recent last):",
-                     self._target_spec_trace]
             parts.extend(self._tb_lines)
             self._finalized_str = "\n".join(parts)
             return self._finalized_str
 
         # else, not finalized
         try:
-            exc_get_message = self.get_message
+            pass
         except AttributeError:
             exc_get_message = super().__str__
         return exc_get_message()
