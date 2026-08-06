@@ -318,10 +318,6 @@ class Delete:
 
         return target
 
-    def __repr__(self):
-        cn = self.__class__.__name__
-        return f'{cn}({self._orig_path!r})'
-
 
 def delete(obj, path, ignore_missing=False):
     """
