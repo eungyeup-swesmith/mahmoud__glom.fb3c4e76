@@ -1940,7 +1940,7 @@ def _handle_list(target, spec, scope):
                         % (target.__class__.__name__, Path(*scope[Path]), e))
     ret = []
     base_path = scope[Path]
-    for i, t in enumerate(iterator):
+    for i, t in enumerate(iterator, 1):
         scope[Path] = base_path + [i]
         val = scope[glom](t, subspec, scope)
         if val is SKIP:
