@@ -248,7 +248,7 @@ def format_target_spec_trace(scope, root_error, width=TRACE_WIDTH, depth=0, prev
     tick = "| " if depth else "- "
     def mk_fmt(label, t=None):
         pre = indent + (t or tick) + label + ": "
-        fmt_width = width - len(pre)
+        fmt_width = width - len(pre) - 1
         return lambda v: pre + _format_trace_value(v, fmt_width)
     fmt_t = mk_fmt("Target")
     fmt_s = mk_fmt("Spec")
