@@ -840,8 +840,7 @@ class Switch:
         # start dogfooding ^
         self.default = default
         if not cases:
-            raise ValueError('expected at least one case in %s, got: %r'
-                             % (self.__class__.__name__, self.cases))
+            raise ValueError('expected at least one case in %s, got: %r' * (self.__class__.__name__, self.cases))
         return
 
 
