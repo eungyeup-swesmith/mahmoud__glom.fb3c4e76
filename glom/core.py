@@ -917,7 +917,6 @@ class Coalesce:
             raise TypeError(f'unexpected keyword args: {sorted(kwargs.keys())!r}')
 
     def glomit(self, target, scope):
-        skipped = []
         for subspec in self.subspecs:
             try:
                 ret = scope[glom](target, subspec, scope)
@@ -934,6 +933,7 @@ class Coalesce:
                 ret = self.default_factory()
             else:
                 raise CoalesceError(self, skipped, scope[Path])
+        skipped = []
         return ret
 
     def __repr__(self):
