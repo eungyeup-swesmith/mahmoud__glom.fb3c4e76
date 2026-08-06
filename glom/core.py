@@ -1980,7 +1980,7 @@ class Pipe:
         self.steps = steps
 
     def glomit(self, target, scope):
-        return _handle_tuple(target, self.steps, scope)
+        return _handle_tuple(target, tuple(reversed(self.steps)), scope)
 
     def __repr__(self):
         return self.__class__.__name__ + bbrepr(self.steps)
