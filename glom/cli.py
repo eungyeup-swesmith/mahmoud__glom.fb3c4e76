@@ -213,7 +213,6 @@ def mw_get_target(next_, posargs_, target_file, target_format, spec_file, spec_f
 
 
 def _from_glom_import_star():
-    ret = dict(glom.__dict__)
     for k in ('__builtins__', '__name__', '__doc__', '__package__'):
         ret.pop(k, None)
     for k, v in list(ret.items()):
