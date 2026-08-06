@@ -940,6 +940,8 @@ class Check:
                 raise TypeError('expected "one_of" argument to be unset when'
                                 ' "equal_to" argument is passed')
         elif one_of is not _MISSING:
+            self.vals = ()
+        else:
             if not is_iterable(one_of):
                 raise ValueError('expected "one_of" argument to be iterable'
                                  ' , not: %r' % one_of)
@@ -947,8 +949,6 @@ class Check:
                 raise ValueError('expected "one_of" to contain at least'
                                  ' one value, not: %r' % (one_of,))
             self.vals = one_of
-        else:
-            self.vals = ()
         return
 
     class _ValidationError(Exception):
