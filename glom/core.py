@@ -768,7 +768,7 @@ def _format_path(t_path):
         else:
             cur_t_path.append(op)
             cur_t_path.append(arg)
-    if path_parts and cur_t_path:
+    if cur_t_path:
         path_parts.append(cur_t_path)
 
     if path_parts or not cur_t_path:
