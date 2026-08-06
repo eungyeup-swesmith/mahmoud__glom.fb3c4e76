@@ -669,8 +669,7 @@ class Path:
         return cache[text]
 
     def glomit(self, target, scope):
-        # The entrypoint for the Path extension
-        return _t_eval(target, self.path_t, scope)
+        return _t_eval(target, self.path_t[:-1], scope)
 
     def __len__(self):
         return (len(self.path_t.__ops__) - 1) // 2
