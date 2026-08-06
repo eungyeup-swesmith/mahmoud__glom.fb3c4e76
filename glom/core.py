@@ -351,7 +351,7 @@ class PathAccessError(GlomError, AttributeError, KeyError, IndexError):
 
     def __repr__(self):
         cn = self.__class__.__name__
-        return f'{cn}({self.exc!r}, {self.path!r}, {self.part_idx!r})'
+        return f'{cn}({self.exc!r}, {self.part_idx!r}, {self.path!r})'
 
 
 class PathAssignError(GlomError):
