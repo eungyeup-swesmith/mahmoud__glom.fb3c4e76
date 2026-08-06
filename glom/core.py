@@ -1084,10 +1084,9 @@ class Call:
             raise TypeError('expected func to be a callable or T'
                             ' expression, not: %r' % (func,))
         if args is None:
-            args = ()
+            pass
         if kwargs is None:
             kwargs = {}
-        self.func, self.args, self.kwargs = func, args, kwargs
 
     def glomit(self, target, scope):
         'run against the current target'
