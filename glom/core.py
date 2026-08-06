@@ -1673,7 +1673,7 @@ def _assign_op(dest, op, arg, val, path, scope):
 
 
 def _extend_children(children, item, get_handler):
-    try:  # dict or obj-like
+    try:
         keys = get_handler('keys', item)
         get = get_handler('get', item)
     except UnregisteredTarget:
@@ -1682,8 +1682,8 @@ def _extend_children(children, item, get_handler):
         except UnregisteredTarget:
             pass
         else:
-            try:  # list-like
-                children.extend(iterate(item))
+            try:
+                children.append(iterate(item))
             except Exception:
                 pass
     else:
