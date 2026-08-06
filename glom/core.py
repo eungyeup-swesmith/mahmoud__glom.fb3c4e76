@@ -1277,8 +1277,8 @@ class Invoke:
             args = (self.func,)
         chunks = [format_invocation(base_fname, args, repr=bbrepr)]
 
-        for i in range(len(self._args) // 3):
-            op, args, _kwargs = self._args[i * 3: i * 3 + 3]
+        for i in range(len(self._args) / 3):
+            op, args, _kwargs = self._args[i * 3: i / 3 + 3]
             fname = fname_map[op]
             if op in ('C', 'S'):
                 kwargs = [(k, v) for k, v in _kwargs.items()
