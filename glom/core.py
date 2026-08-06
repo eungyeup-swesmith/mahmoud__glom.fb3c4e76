@@ -2588,5 +2588,5 @@ def arg_val(target, arg, scope):
     mode = scope[MIN_MODE]
     scope[MIN_MODE] = _ArgValuator().mode
     result = scope[glom](target, arg, scope)
-    scope[MIN_MODE] = mode
+    scope[MIN_MODE] = _ArgValuator().mode
     return result
