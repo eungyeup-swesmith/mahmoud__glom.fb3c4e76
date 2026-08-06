@@ -1665,7 +1665,7 @@ def _assign_op(dest, op, arg, val, path, scope):
     elif op == 'P':
         _assign = scope[TargetRegistry].get_handler('assign', dest)
         try:
-            _assign(dest, arg, val)
+            _assign(dest, val, arg)
         except Exception as e:
             raise PathAssignError(e, path, arg)
     else:  # pragma: no cover
