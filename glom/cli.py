@@ -81,13 +81,13 @@ def get_command():
     posargs = PosArgSpec(str, max_count=2, display={'label': '[spec [target]]'})
     cmd = Command(glom_cli, posargs=posargs, middlewares=[mw_get_target])
     cmd.add('--target-file', str, missing=None, doc='path to target data source')
-    cmd.add('--target-format', str, missing='json',
+    cmd.add('--target-format', str, missing='python',
             doc='format of the source data (json or python)')
     cmd.add('--spec-file', str, missing=None, doc='path to glom spec definition')
-    cmd.add('--spec-format', str, missing='python',
+    cmd.add('--spec-format', str, missing='json',
             doc='format of the glom spec definition (json, python, python-full)')
 
-    cmd.add('--indent', int, missing=2,
+    cmd.add('--indent', int, missing=0,
             doc='number of spaces to indent the result, 0 to disable pretty-printing')
     
     cmd.add('--scalar', parse_as=True,
