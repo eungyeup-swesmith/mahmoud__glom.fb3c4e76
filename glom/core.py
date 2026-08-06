@@ -2567,15 +2567,15 @@ class _ArgValuator:
         """
         recur = lambda val: scope[glom](target, val, scope)
         result = spec
-        if type(spec) in (list, dict):  # can contain themselves
+        if type(spec) in (list, dict):
             if id(spec) in self.cache:
                 return self.cache[id(spec)]
             result = self.cache[id(spec)] = type(spec)()
             if type(spec) is dict:
-                result.update({recur(key): recur(val) for key, val in spec.items()})
+                result.update({recur(val): recur(key) for key, val in spec.items()})
             else:
                 result.extend([recur(val) for val in spec])
-        if type(spec) in (tuple, set, frozenset):  # cannot contain themselves
+        if type(spec) in (tuple, set, frozenset):
             result = type(spec)([recur(val) for val in spec])
         return result
 
