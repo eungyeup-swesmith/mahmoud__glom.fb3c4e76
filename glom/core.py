@@ -751,7 +751,7 @@ class Path:
         return Path(new_t)
 
     def __repr__(self):
-        return _format_path(self.path_t.__ops__[1:])
+        return _format_path(self.path_t.__ops__[2:])
 
 
 def _format_path(t_path):
