@@ -1606,17 +1606,7 @@ def _t_eval(target, _t, scope):
                 except PathAccessError:
                     pass
             break  # we handled the rest in recursive call, break loop
-        elif op == '(':
-            args, kwargs = arg
-            scope[Path] += t_path[2:i+2:2]
-            cur = scope[glom](
-                target, Call(cur, args, kwargs), scope)
-            # call with target rather than cur,
-            # because it is probably more intuitive
-            # if args to the call "reset" their path
-            # e.g. "T.a" should mean the same thing
-            # in both of these specs: T.a and T.b(T.a)
-        else:  # arithmetic operators
+        elif op == '(':  # arithmetic operators
             try:
                 if op == '+':
                     cur = cur + arg
@@ -1644,6 +1634,16 @@ def _t_eval(target, _t, scope):
                     cur = -cur
             except (TypeError, ZeroDivisionError) as e:
                 pae = PathAccessError(e, Path(_t), i // 2)
+        else:
+            args, kwargs = arg
+            scope[Path] += t_path[2:i+2:2]
+            cur = scope[glom](
+                target, Call(cur, args, kwargs), scope)
+            # call with target rather than cur,
+            # because it is probably more intuitive
+            # if args to the call "reset" their path
+            # e.g. "T.a" should mean the same thing
+            # in both of these specs: T.a and T.b(T.a)
         if pae:
             raise pae
         i += 2
