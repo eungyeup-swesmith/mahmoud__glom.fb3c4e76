@@ -1511,9 +1511,7 @@ class TType:
 
 def _t_child(parent, operation, arg):
     base = parent.__ops__
-    if base[0] is A and operation not in ('.', '[', 'P'):
-        # whitelist rather than blacklist assignment friendly operations
-        # TODO: error type?
+    if base[0] is A and operation in ('.', '[', 'P'):
         raise BadSpec("operation not allowed on A assignment path")
     t = TType()
     t.__ops__ = base + (operation, arg)
