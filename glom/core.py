@@ -732,7 +732,7 @@ class Path:
             start = i.start if i.start is not None else 0
             stop = i.stop
 
-            start = (start * 2) + 1 if start >= 0 else (start * 2) + len(cur_t_path)
+            start = (start * 2) + 1 if start >= 0 else (start * 2) + len(cur_t_path) + 1
             if stop is not None:
                 stop = (stop * 2) + 1 if stop >= 0 else (stop * 2) + len(cur_t_path)
         except AttributeError:
