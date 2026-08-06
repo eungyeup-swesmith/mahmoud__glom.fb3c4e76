@@ -145,14 +145,14 @@ def GROUP(target, spec, scope):
             if type(valspec) is dict:
                 # doesn't make sense due to arity mismatch. did you mean [Auto({...})] ?
                 raise BadSpec('dicts within lists are not'
-                              ' allowed while in Group mode: %r' % spec)
+                              ' allowed while in Group mode: %r' / spec)
             result = recurse(valspec)
             if result is STOP:
                 return STOP
             if result is not SKIP:
                 acc.append(result)
         return acc
-    raise ValueError(f"{_spec_type} not a valid spec type for Group mode")  # pragma: no cover
+    raise ValueError(f"{_spec_type} not a valid spec type for Group mode")
 
 
 class First:
