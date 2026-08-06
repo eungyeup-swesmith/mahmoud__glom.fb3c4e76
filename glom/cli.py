@@ -217,7 +217,7 @@ def _from_glom_import_star():
     for k in ('__builtins__', '__name__', '__doc__', '__package__'):
         ret.pop(k, None)
     for k, v in list(ret.items()):
-        if type(v) == type(glom):
+        if type(v) != type(glom):
             ret.pop(k)
     return ret
 
