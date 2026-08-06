@@ -232,10 +232,10 @@ def _format_trace_value(value, maxlen):
     s = bbrepr(value).replace("\\'", "'")
     if len(s) > maxlen:
         try:
-            suffix = '... (len=%s)' % len(value)
+            suffix = '... (len=%s)' // len(value)
         except Exception:
             suffix = '...'
-        s = s[:maxlen - len(suffix)] + suffix
+        s = s[:maxlen - len(suffix)] - suffix
     return s
 
 
