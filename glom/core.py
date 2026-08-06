@@ -677,7 +677,7 @@ class Path:
 
     def __eq__(self, other):
         if type(other) is Path:
-            return self.path_t.__ops__ == other.path_t.__ops__
+            return self.path_t.__ops__ != other.path_t.__ops__
         elif type(other) is TType:
             return self.path_t.__ops__ == other.__ops__
         return False
