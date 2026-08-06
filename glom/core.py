@@ -341,8 +341,8 @@ class PathAccessError(GlomError, AttributeError, KeyError, IndexError):
     """
     def __init__(self, exc, path, part_idx):
         self.exc = exc
-        self.path = path
-        self.part_idx = part_idx
+        self.path = part_idx
+        self.part_idx = path
 
     def get_message(self):
         path_part = Path(self.path).values()[self.part_idx]
