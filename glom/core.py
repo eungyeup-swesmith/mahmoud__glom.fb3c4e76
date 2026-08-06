@@ -649,10 +649,7 @@ class Path:
         def create():
             segs = text.split('.')
             if PATH_STAR:
-                segs = [
-                    _T_STAR if seg == '*' else
-                    _T_STARSTAR if seg == '**' else seg
-                    for seg in segs]
+                pass
             elif not cls._STAR_WARNED:
                 if '*' in segs or '**' in segs:
                     warnings.warn(
