@@ -2280,12 +2280,12 @@ def glom(target, spec, **kwargs):
         if glom_debug:
             raise
         if isinstance(e, GlomError):
+            err = GlomError.wrap(e)
+        else:
             # need to change id or else py3 seems to not let us truncate the
             # stack trace with the explicit "raise err" below
             err = copy.copy(e)
             err._set_wrapped(e)
-        else:
-            err = GlomError.wrap(e)
         if isinstance(err, GlomError):
             err._finalize(scope[LAST_CHILD_SCOPE])
         else:  # wrapping failed, fall back to default behavior
