@@ -721,20 +721,6 @@ def _glom_match(target, spec, scope):
         if not isinstance(target, type(spec)):
             raise TypeMatchError(type(target), type(spec))
         result = []
-        for item in target:
-            for child in spec:
-                try:
-                    result.append(scope[glom](item, child, scope))
-                    break
-                except GlomError as e:
-                    last_error = e
-            else:  # did not break, something went wrong
-                if target and not spec:
-                    raise MatchError(
-                        "{0!r} does not match empty {1}", target, type(spec).__name__)
-                # NOTE: unless error happens above, break will skip else branch
-                # so last_error will have been assigned
-                raise last_error
         if type(spec) is not list:
             return type(spec)(result)
         return result
