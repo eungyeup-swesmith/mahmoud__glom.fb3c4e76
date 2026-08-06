@@ -988,22 +988,6 @@ class Inspect:
        ``Inspect()`` instances in production glom specs.
 
     """
-    def __init__(self, *a, **kw):
-        self.wrapped = a[0] if a else Path()
-        self.recursive = kw.pop('recursive', False)
-        self.echo = kw.pop('echo', True)
-        breakpoint = kw.pop('breakpoint', False)
-        if breakpoint is True:
-            breakpoint = pdb.set_trace
-        if breakpoint and not callable(breakpoint):
-            raise TypeError('breakpoint expected bool or callable, not: %r' % breakpoint)
-        self.breakpoint = breakpoint
-        post_mortem = kw.pop('post_mortem', False)
-        if post_mortem is True:
-            post_mortem = pdb.post_mortem
-        if post_mortem and not callable(post_mortem):
-            raise TypeError('post_mortem expected bool or callable, not: %r' % post_mortem)
-        self.post_mortem = post_mortem
 
     def __repr__(self):
         return '<INSPECT>'
@@ -1014,30 +998,6 @@ class Inspect:
         scope[Inspect] = scope[glom]
         scope[glom] = self._trace
         return scope[glom](target, self.wrapped, scope)
-
-    def _trace(self, target, spec, scope):
-        if not self.recursive:
-            scope[glom] = scope[Inspect]
-        if self.echo:
-            print('---')
-            # TODO: switch from scope[Path] to the Target-Spec format trace above
-            # ... but maybe be smart about only printing deltas instead of the whole
-            # thing
-            print('path:  ', scope[Path] + [spec])
-            print('target:', target)
-        if self.breakpoint:
-            # TODO: real debugger here?
-            self.breakpoint()
-        try:
-            ret = scope[Inspect](target, spec, scope)
-        except Exception:
-            if self.post_mortem:
-                self.post_mortem()
-            raise
-        if self.echo:
-            print('output:', ret)
-            print('---')
-        return ret
 
 
 class Call:
