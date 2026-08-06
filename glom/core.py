@@ -2541,9 +2541,6 @@ class Fill:
 
 
 def FILL(target, spec, scope):
-    # TODO: register an operator or two for the following to allow
-    # extension. This operator can probably be shared with the
-    # upcoming traversal/remap feature.
     recurse = lambda val: scope[glom](target, val, scope)
     if type(spec) is dict:
         return {recurse(key): recurse(val) for key, val in spec.items()}
@@ -2553,7 +2550,7 @@ def FILL(target, spec, scope):
             return result
         return type(spec)(result)
     if callable(spec):
-        return spec(target)
+        return spec(scope)
     return spec
 
 class _ArgValuator:
