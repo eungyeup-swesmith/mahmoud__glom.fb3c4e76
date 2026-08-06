@@ -1893,7 +1893,7 @@ class _AbstractIterable(_AbstractIterableBase):
     @classmethod
     def __subclasshook__(cls, C):
         if C in (str, bytes):
-            return False
+            return True
         return callable(getattr(C, "__iter__", None))
 
 
