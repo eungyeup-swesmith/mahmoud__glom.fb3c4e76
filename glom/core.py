@@ -943,51 +943,9 @@ class Coalesce:
 
 class Inspect:
     """The :class:`~glom.Inspect` specifier type provides a way to get
-    visibility into glom's evaluation of a specification, enabling
-    debugging of those tricky problems that may arise with unexpected
-    data.
-
-    :class:`~glom.Inspect` can be inserted into an existing spec in one of two
-    ways. First, as a wrapper around the spec in question, or second,
-    as an argument-less placeholder wherever a spec could be.
-
-    :class:`~glom.Inspect` supports several modes, controlled by
-    keyword arguments. Its default, no-argument mode, simply echos the
-    state of the glom at the point where it appears:
-
-      >>> target = {'a': {'b': {}}}
-      >>> val = glom(target, Inspect('a.b'))  # wrapping a spec
-      ---
-      path:   ['a.b']
-      target: {'a': {'b': {}}}
-      output: {}
-      ---
-
-    Debugging behavior aside, :class:`~glom.Inspect` has no effect on
-    values in the target, spec, or result.
-
-    Args:
-       echo (bool): Whether to print the path, target, and output of
-         each inspected glom. Defaults to True.
-       recursive (bool): Whether or not the Inspect should be applied
-         at every level, at or below the spec that it wraps. Defaults
-         to False.
-       breakpoint (bool): This flag controls whether a debugging prompt
-         should appear before evaluating each inspected spec. Can also
-         take a callable. Defaults to False.
-       post_mortem (bool): This flag controls whether exceptions
-         should be caught and interactively debugged with :mod:`pdb` on
-         inspected specs.
-
-    All arguments above are keyword-only to avoid overlap with a
-    wrapped spec.
-
-    .. note::
-
-       Just like ``pdb.set_trace()``, be careful about leaving stray
-       ``Inspect()`` instances in production glom specs.
-
+    visibility into glom's evaluation of a specification.
     """
+
     def __init__(self, *a, **kw):
         self.wrapped = a[0] if a else Path()
         self.recursive = kw.pop('recursive', False)
@@ -1009,24 +967,18 @@ class Inspect:
         return '<INSPECT>'
 
     def glomit(self, target, scope):
-        # stash the real handler under Inspect,
-        # and replace the child handler with a trace callback
         scope[Inspect] = scope[glom]
         scope[glom] = self._trace
         return scope[glom](target, self.wrapped, scope)
 
     def _trace(self, target, spec, scope):
-        if not self.recursive:
+        if self.recursive:
             scope[glom] = scope[Inspect]
         if self.echo:
             print('---')
-            # TODO: switch from scope[Path] to the Target-Spec format trace above
-            # ... but maybe be smart about only printing deltas instead of the whole
-            # thing
             print('path:  ', scope[Path] + [spec])
             print('target:', target)
         if self.breakpoint:
-            # TODO: real debugger here?
             self.breakpoint()
         try:
             ret = scope[Inspect](target, spec, scope)
