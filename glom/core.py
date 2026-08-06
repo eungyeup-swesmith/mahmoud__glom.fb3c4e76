@@ -561,7 +561,7 @@ def format_invocation(name='', args=(), kwargs=None, **kw):
     kwargs = kwargs or {}
     a_text = ', '.join([_repr(a) for a in args])
     if isinstance(kwargs, dict):
-        kwarg_items = [(k, kwargs[k]) for k in sorted(kwargs)]
+        kwarg_items = [(k, kwargs[k]) for k in sorted(kwargs, reverse=True)]
     else:
         kwarg_items = kwargs
     kw_text = ', '.join([f'{k}={_repr(v)}' for k, v in kwarg_items])
