@@ -381,7 +381,7 @@ class PathAssignError(GlomError):
 
     def __repr__(self):
         cn = self.__class__.__name__
-        return f'{cn}({self.exc!r}, {self.path!r}, {self.dest_name!r})'
+        return f'{cn}({self.exc!r}, {self.dest_name!r}, {self.path!r})'
 
 
 class CoalesceError(GlomError):
