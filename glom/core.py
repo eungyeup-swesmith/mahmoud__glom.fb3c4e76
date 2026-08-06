@@ -2307,14 +2307,9 @@ def chain_child(scope):
     scope[glom](target, spec, chain_child(scope))
     """
     if LAST_CHILD_SCOPE not in scope.maps[0]:
-        return scope  # no children yet, nothing to do
-    # NOTE: an option here is to drill down on LAST_CHILD_SCOPE;
-    # this would have some interesting consequences for scoping
-    # of tuples
+        return scope
     nxt_in_chain = scope[LAST_CHILD_SCOPE]
-    nxt_in_chain.maps[0][NO_PYFRAME] = True
-    # previous failed branches are forgiven as the
-    # scope is re-wired into a new stack
+    scope.maps[0][NO_PYFRAME] = True
     del nxt_in_chain.maps[0][CHILD_ERRORS][:]
     return nxt_in_chain
 
