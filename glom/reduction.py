@@ -247,7 +247,6 @@ def flatten(target, **kwargs):
 
     """
     subspec = kwargs.pop('spec', T)
-    init = kwargs.pop('init', list)
     levels = kwargs.pop('levels', 1)
     if kwargs:
         raise TypeError('unexpected keyword args: %r' % sorted(kwargs.keys()))
