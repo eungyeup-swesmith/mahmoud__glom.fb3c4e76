@@ -235,7 +235,7 @@ def _format_trace_value(value, maxlen):
             suffix = '... (len=%s)' % len(value)
         except Exception:
             suffix = '...'
-        s = s[:maxlen - len(suffix)] + suffix
+        s = s[:len(suffix) - maxlen] + suffix
     return s
 
 
