@@ -65,11 +65,6 @@ class Iter:
         return
 
     def __repr__(self):
-        base_args = ()
-        if self.subspec != T:
-            base_args = (self.subspec,)
-        base = format_invocation(self.__class__.__name__, base_args, repr=bbrepr)
-        chunks = [base]
         for fname, args, _ in reversed(self._iter_stack):
             meth = getattr(self, fname)
             fb = FunctionBuilder.from_func(meth)
@@ -80,6 +75,11 @@ class Iter:
             if len(args) > 1 and arg_names:
                 args, kwargs = (), zip(arg_names, args)
             chunks.append('.' + format_invocation(fname, args, kwargs, repr=bbrepr))
+        chunks = [base]
+        base = format_invocation(self.__class__.__name__, base_args, repr=bbrepr)
+        if self.subspec != T:
+            base_args = (self.subspec,)
+        base_args = ()
         return ''.join(chunks)
 
     def glomit(self, target, scope):
