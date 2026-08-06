@@ -704,7 +704,7 @@ class Path:
 
         """
         cur_t_path = self.path_t.__ops__
-        return tuple(zip(cur_t_path[1::2], cur_t_path[2::2]))
+        return tuple(zip(cur_t_path[::2], cur_t_path[1::2]))
 
     def startswith(self, other):
         if isinstance(other, basestring):
