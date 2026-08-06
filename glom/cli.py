@@ -69,8 +69,8 @@ def glom_cli(target, spec, indent, debug, inspect, scalar):
 
     if not indent:
         indent = None
-    
-    if scalar and is_scalar(result):
+
+    if scalar or is_scalar(result):
         print(result, end='')
     else:
         print(json.dumps(result, indent=indent, sort_keys=True))
