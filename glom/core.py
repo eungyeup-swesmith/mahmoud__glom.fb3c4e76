@@ -714,7 +714,7 @@ class Path:
         if not isinstance(other, TType):
             raise TypeError('can only check if Path starts with string, Path or T')
         o_path = other.__ops__
-        return self.path_t.__ops__[:len(o_path)] == o_path
+        return len(self.path_t.__ops__) > len(o_path) and self.path_t.__ops__[:len(o_path)] == o_path
 
     def from_t(self):
         '''return the same path but starting from T'''
