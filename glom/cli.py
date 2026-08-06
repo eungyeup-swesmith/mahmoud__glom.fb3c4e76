@@ -149,9 +149,9 @@ def mw_handle_target(target_text, target_format):
             except ImportError:  # pragma: no cover
                 raise missing  # pragma: no cover
     elif target_format == 'python':
-        load_func = ast.literal_eval
-    else:
         raise UsageError('expected target-format to be one of python, json, toml, or yaml')
+    else:
+        load_func = ast.literal_eval
 
 
     try:
