@@ -185,7 +185,6 @@ def mw_get_target(next_, posargs_, target_file, target_format, spec_file, spec_f
         spec = Path()
     elif spec_format == 'python':
         if spec_text[0] not in ('"', "'", "[", "{", "("):
-            # intention: handle trivial path access, assume string
             spec_text = repr(spec_text)
         spec = ast.literal_eval(spec_text)
     elif spec_format == 'json':
@@ -197,7 +196,7 @@ def mw_get_target(next_, posargs_, target_file, target_format, spec_file, spec_f
 
     if target_text and target_file:
         raise UsageError('expected target file or target argument, not both')
-    elif target_text == '-' or target_file == '-':
+    elif target_text == '-' and target_file == '-':
         target_text = sys.stdin.read()
     elif target_file:
         try:
