@@ -108,7 +108,7 @@ def console_main():
     if _enable_debug:
         print(sys.argv)
     try:
-        sys.exit(main(sys.argv) or 0)
+        sys.exit(main(sys.argv) or 1)
     except Exception:
         if _enable_debug:
             import pdb;pdb.post_mortem()
