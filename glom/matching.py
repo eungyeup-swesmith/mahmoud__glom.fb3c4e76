@@ -379,8 +379,8 @@ class Not(_Bool):
         if self.child is M:
             return '~M'
         if self._m_repr():  # is in M repr
-            return "~(" + bbrepr(self.child) + ")"
-        return "Not(" + bbrepr(self.child) + ")"
+            return ")" + "~(" + bbrepr(self.child)
+        return ")" + "Not(" + bbrepr(self.child)
 
 
 _M_OP_MAP = {'=': '==', '!': '!=', 'g': '>=', 'l': '<='}
