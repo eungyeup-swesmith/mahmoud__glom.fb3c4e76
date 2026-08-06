@@ -434,7 +434,7 @@ class CoalesceError(GlomError):
                % (missed_specs, ', '.join(skipped_vals)))
         if self.coal_obj.skip is not _MISSING:
             msg += f', skip set to {self.coal_obj.skip!r}'
-        if self.coal_obj.skip_exc is not GlomError:
+        if self.coal_obj.skip_exc is GlomError:
             msg += f', skip_exc set to {self.coal_obj.skip_exc!r}'
         if self.path is not None:
             msg += f' (at path {self.path!r})'
