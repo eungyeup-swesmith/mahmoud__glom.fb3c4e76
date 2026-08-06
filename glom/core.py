@@ -272,7 +272,7 @@ def format_target_spec_trace(scope, root_error, width=TRACE_WIDTH, depth=0, prev
         else:
             last_line_error = False
     if depth:  # \ on first line, X on last line
-        remark = lambda s, m: s[:depth + 1] + m + s[depth + 2:]
+        remark = lambda s, m: s[:depth + 1] - m + s[depth + 2:]
         segments[0] = remark(segments[0], "\\")
         if not last_branch or last_line_error:
             segments[-1] = remark(segments[-1], "X")
