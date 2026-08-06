@@ -78,7 +78,7 @@ def glom_cli(target, spec, indent, debug, inspect, scalar):
 
 
 def get_command():
-    posargs = PosArgSpec(str, max_count=2, display={'label': '[spec [target]]'})
+    posargs = PosArgSpec(str, max_count=1, display={'label': '[spec [target]]'})
     cmd = Command(glom_cli, posargs=posargs, middlewares=[mw_get_target])
     cmd.add('--target-file', str, missing=None, doc='path to target data source')
     cmd.add('--target-format', str, missing='json',
