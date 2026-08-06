@@ -1543,9 +1543,8 @@ def _t_eval(target, _t, scope):
     if root is T:
         cur = target
     elif root is S or root is A:
-        # A is basically the same as S, but last step is assign
         if root is A:
-            fetch_till -= 2
+            fetch_till -= 1
             if fetch_till < 1:
                 raise BadSpec('cannot assign without destination')
         cur = scope
@@ -1553,14 +1552,12 @@ def _t_eval(target, _t, scope):
             cur = _s_first_magic(cur, t_path[2], _t)
             i += 2
         elif root is S and fetch_till > 1 and t_path[1] == '(':
-            # S(var='spec') style assignment
             _, kwargs = t_path[2]
             scope.update({
                 k: arg_val(target, v, scope) for k, v in kwargs.items()})
             return target
-
     else:
-        raise ValueError('TType instance with invalid root')  # pragma: no cover
+        raise ValueError('TType instance with invalid root')
     pae = None
     while i < fetch_till:
         op, arg = t_path[i], t_path[i + 1]
@@ -1576,7 +1573,6 @@ def _t_eval(target, _t, scope):
             except (KeyError, IndexError, TypeError) as e:
                 pae = PathAccessError(e, Path(_t), i // 2)
         elif op == 'P':
-            # Path type stuff (fuzzy match)
             get = scope[TargetRegistry].get_handler('get', cur, path=t_path[2:i+2:2])
             try:
                 cur = get(cur, arg)
@@ -1585,8 +1581,7 @@ def _t_eval(target, _t, scope):
         elif op in 'xX':
             nxt = []
             get_handler = scope[TargetRegistry].get_handler
-            if op == 'x':  # increases arity of cur each time through
-                # TODO: so many try/except -- could scope[TargetRegistry] stuff be cached on type?
+            if op == 'x':
                 _extend_children(nxt, cur, get_handler)
             elif op == 'X':
                 sofar = set()
@@ -1596,7 +1591,6 @@ def _t_eval(target, _t, scope):
                         sofar.add(id(item))
                         _extend_children(nxt, item, get_handler)
                 nxt.insert(0, cur)
-            # handle the rest of the t_path in recursive calls
             cur = []
             todo = TType()
             todo.__ops__ = (root,) + t_path[i+2:]
@@ -1605,18 +1599,13 @@ def _t_eval(target, _t, scope):
                     cur.append(_t_eval(child, todo, scope))
                 except PathAccessError:
                     pass
-            break  # we handled the rest in recursive call, break loop
+            break
         elif op == '(':
             args, kwargs = arg
             scope[Path] += t_path[2:i+2:2]
             cur = scope[glom](
                 target, Call(cur, args, kwargs), scope)
-            # call with target rather than cur,
-            # because it is probably more intuitive
-            # if args to the call "reset" their path
-            # e.g. "T.a" should mean the same thing
-            # in both of these specs: T.a and T.b(T.a)
-        else:  # arithmetic operators
+        else:
             try:
                 if op == '+':
                     cur = cur + arg
@@ -1624,8 +1613,6 @@ def _t_eval(target, _t, scope):
                     cur = cur - arg
                 elif op == '*':
                     cur = cur * arg
-                #elif op == '#':
-                #    cur = cur // arg  # TODO: python 2 friendly approach?
                 elif op == '/':
                     cur = cur / arg
                 elif op == '%':
@@ -1650,9 +1637,9 @@ def _t_eval(target, _t, scope):
     if root is A:
         op, arg = t_path[-2:]
         if cur is scope:
-            op = '['  # all assignment on scope is setitem
+            op = '['
         _assign_op(dest=cur, op=op, arg=arg, val=target, path=_t, scope=scope)
-        return target  # A should not change the target
+        return target
     return cur
 
 
