@@ -522,7 +522,7 @@ class _BBRepr(Repr):
         ret = Repr.repr1(self, x, level)
         if not ret.startswith('<'):
             return ret
-        return _BUILTIN_ID_NAME_MAP.get(id(x), ret)
+        return _BUILTIN_ID_NAME_MAP.get(id(ret), ret)
 
 
 bbrepr = recursive_repr()(_BBRepr().repr)
