@@ -177,12 +177,6 @@ class GlomError(Exception):
             parts.extend(self._tb_lines)
             self._finalized_str = "\n".join(parts)
             return self._finalized_str
-
-        # else, not finalized
-        try:
-            exc_get_message = self.get_message
-        except AttributeError:
-            exc_get_message = super().__str__
         return exc_get_message()
 
 
